@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Fire Style Smoke Background</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#000;
+}
+
+.scene{
+    position:relative;
+    width:100vw;
+    height:100vh;
+    overflow:hidden;
+
+    background:
+    radial-gradient(circle at center,
+    #18110d 0%,
+    #0a0807 45%,
+    #000 100%);
+}
+
+/* =========================
+   MOVING FIRE LIGHTS
+========================= */
+
+.fire-light{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(120px);
+    pointer-events:none;
+}
+
+.fire1{
+    width:700px;
+    height:700px;
+
+    background:
+    radial-gradient(circle,
+    rgba(255,150,50,.30),
+    rgba(255,80,0,.12),
+    transparent 70%);
+
+    animation:moveFire1 18s ease-in-out infinite;
+}
+
+.fire2{
+    width:600px;
+    height:600px;
+
+    background:
+    radial-gradient(circle,
+    rgba(255,100,0,.22),
+    transparent 70%);
+
+    animation:moveFire2 22s ease-in-out infinite;
+}
+
+.fire3{
+    width:800px;
+    height:800px;
+
+    background:
+    radial-gradient(circle,
+    rgba(255,180,60,.18),
+    transparent 70%);
+
+    animation:moveFire3 26s ease-in-out infinite;
+}
+
+@keyframes moveFire1{
+    0%{ left:-200px; top:60%; }
+    25%{ left:55%; top:75%; }
+    50%{ left:70%; top:30%; }
+    75%{ left:20%; top:20%; }
+    100%{ left:-100px; top:65%; }
+}
+
+@keyframes moveFire2{
+    0%{ right:-150px; top:10%; }
+    30%{ right:40%; top:60%; }
+    60%{ right:5%; top:40%; }
+    100%{ right:60%; top:15%; }
+}
+
+@keyframes moveFire3{
+    0%{ left:40%; top:100%; }
+    50%{ left:10%; top:30%; }
+    100%{ left:70%; top:70%; }
+}
+
+/* =========================
+   SMOKE
+========================= */
+
+.smoke{
+    position:absolute;
+    width:160vw;
+    height:120vh;
+    left:-30vw;
+    filter:blur(90px);
+    pointer-events:none;
+}
+
+.smoke::before{
+    content:"";
+    position:absolute;
+    inset:0;
+
+    background:
+    radial-gradient(circle at 15% 70%, rgba(255,255,255,.08), transparent 20%),
+    radial-gradient(circle at 35% 80%, rgba(255,255,255,.07), transparent 20%),
+    radial-gradient(circle at 55% 75%, rgba(255,255,255,.08), transparent 20%),
+    radial-gradient(circle at 75% 85%, rgba(255,255,255,.07), transparent 20%),
+    radial-gradient(circle at 90% 70%, rgba(255,255,255,.08), transparent 20%);
+}
+
+.smoke1{
+    opacity:.65;
+    animation:smokeMove1 45s linear infinite alternate;
+}
+
+.smoke2{
+    opacity:.45;
+    animation:smokeMove2 65s linear infinite alternate;
+}
+
+.smoke3{
+    opacity:.30;
+    animation:smokeMove3 80s linear infinite alternate;
+}
+
+@keyframes smokeMove1{
+    from{ transform:translateX(-5%) scale(1); }
+    to{ transform:translateX(6%) scale(1.15); }
+}
+
+@keyframes smokeMove2{
+    from{ transform:translateX(7%) scale(1.1); }
+    to{ transform:translateX(-7%) scale(1.3); }
+}
+
+@keyframes smokeMove3{
+    from{ transform:translateX(-8%) scale(1.2); }
+    to{ transform:translateX(10%) scale(1.35); }
+}
+
+/* =========================
+   RANDOM ORANGE PARTICLES
+========================= */
+
+.ember{
+    position:absolute;
+    border-radius:50%;
+    pointer-events:none;
+
+    background:#ff8a00;
+
+    box-shadow:
+    0 0 8px #ff8a00,
+    0 0 18px #ff5a00,
+    0 0 30px #ff5a00;
+
+    opacity:.8;
+}
+
+/* =========================
+   DUST
+========================= */
+
+.dust{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,.20);
+
+    animation:dustMove linear infinite;
+}
+
+@keyframes dustMove{
+    from{
+        transform:translateY(110vh);
+    }
+    to{
+        transform:translateY(-120vh);
+    }
+}
+
+/* =========================
+   FLASH
+========================= */
+
+.flash{
+    position:absolute;
+    inset:0;
+
+    background:
+    radial-gradient(circle,
+    rgba(255,120,0,.18),
+    transparent 60%);
+
+    opacity:0;
+
+    animation:flashPulse 8s infinite;
+}
+
+@keyframes flashPulse{
+
+    0%,88%,100%{
+        opacity:0;
+    }
+
+    90%{
+        opacity:.45;
+    }
+
+    94%{
+        opacity:.1;
+    }
+
+    97%{
+        opacity:.35;
+    }
+}
+
+/* =========================
+   VIGNETTE
+========================= */
+
+.vignette{
+    position:absolute;
+    inset:0;
+
+    background:
+    radial-gradient(circle,
+    transparent 40%,
+    rgba(0,0,0,.85) 100%);
+}
+</style>
+</head>
+<body>
+
+<div class="scene">
+
+    <div class="fire-light fire1"></div>
+    <div class="fire-light fire2"></div>
+    <div class="fire-light fire3"></div>
+
+    <div class="smoke smoke1"></div>
+    <div class="smoke smoke2"></div>
+    <div class="smoke smoke3"></div>
+
+    <div class="flash"></div>
+
+    <div class="vignette"></div>
+
+</div>
+
+<script>
+
+const scene = document.querySelector(".scene");
+
+/* =========================
+   RANDOM MOVING EMBERS
+========================= */
+
+function createEmber(){
+
+    const ember = document.createElement("div");
+    ember.className = "ember";
+
+    const size = Math.random() * 4 + 2;
+
+    ember.style.width = size + "px";
+    ember.style.height = size + "px";
+
+    ember.x = Math.random() * window.innerWidth;
+    ember.y = Math.random() * window.innerHeight;
+
+    ember.style.left = ember.x + "px";
+    ember.style.top = ember.y + "px";
+
+    scene.appendChild(ember);
+
+    function move(){
+
+        const targetX = Math.random() * window.innerWidth;
+        const targetY = Math.random() * window.innerHeight;
+
+        const duration = Math.random() * 6000 + 4000;
+
+        ember.animate(
+        [
+            {
+                transform:"translate(0,0)",
+                opacity:0.2
+            },
+            {
+                opacity:1,
+                offset:0.1
+            },
+            {
+                transform:`translate(
+                    ${targetX - ember.x}px,
+                    ${targetY - ember.y}px
+                )`,
+                opacity:0.3
+            }
+        ],
+        {
+            duration,
+            easing:"linear"
+        });
+
+        setTimeout(()=>{
+
+            ember.x = targetX;
+            ember.y = targetY;
+
+            ember.style.left = ember.x + "px";
+            ember.style.top = ember.y + "px";
+
+            move();
+
+        }, duration);
+
+    }
+
+    move();
+}
+
+for(let i=0;i<150;i++){
+    createEmber();
+}
+
+/* =========================
+   DUST
+========================= */
+
+for(let i=0;i<120;i++){
+
+    const dust=document.createElement("div");
+    dust.className="dust";
+
+    const size=Math.random()*3+1;
+
+    dust.style.width=size+"px";
+    dust.style.height=size+"px";
+
+    dust.style.left=Math.random()*100+"%";
+
+    dust.style.animationDuration=
+        (Math.random()*20+15)+"s";
+
+    dust.style.animationDelay=
+        (-Math.random()*20)+"s";
+
+    scene.appendChild(dust);
+}
+
+</script>
+
+</body>
+</html>
